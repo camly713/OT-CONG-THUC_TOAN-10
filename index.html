@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Đua Công Thức Toán 10 - HK1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Patrick+Hand&display=swap" />
+  <style>
+    /* Layout: vở ô li (sáng) / bảng đen (tối). Một cột trung tâm, thẻ bài như phiếu giấy. */
+    :root {
+      color-scheme: light;
+      --bg: #F6F8FC;          /* giấy vở */
+      --grid: #DDE6F4;        /* kẻ ô li */
+      --card: #FFFFFF;        /* phiếu câu hỏi */
+      --ink: #16224A;         /* mực xanh đen */
+      --ink-2: #566488;       /* mực phụ */
+      --line: #C6D2E8;        /* đường viền */
+      --accent: #2346D8;      /* bút bi xanh */
+      --on-accent: #FFFFFF;
+      --pen-red: #D3283C;     /* bút đỏ giáo viên */
+      --good: #137A4A;
+      --good-bg: #E2F4EA;
+      --bad: #C0243A;
+      --bad-bg: #FCE7EA;
+      --margin: #F1A4AD;      /* lề đỏ trang vở */
+      --t1: #B5713A;
+      --t2: #7F8EA6;
+      --t3: #CF9A12;
+      --t4: #2496BC;
+      --medal-ink: #FFFFFF;
+      --font-display: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', cursive;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #12201C;
+        --grid: #1B2D27;
+        --card: #192A25;
+        --ink: #EEF3EA;
+        --ink-2: #A8BAAF;
+        --line: #33483E;
+        --accent: #F2D45F;
+        --on-accent: #1B2418;
+        --pen-red: #FF9494;
+        --good: #86E3AB;
+        --good-bg: #1D3C2E;
+        --bad: #FF9D9D;
+        --bad-bg: #402429;
+        --margin: #7C4B4D;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #12201C;
+      --grid: #1B2D27;
+      --card: #192A25;
+      --ink: #EEF3EA;
+      --ink-2: #A8BAAF;
+      --line: #33483E;
+      --accent: #F2D45F;
+      --on-accent: #1B2418;
+      --pen-red: #FF9494;
+      --good: #86E3AB;
+      --good-bg: #1D3C2E;
+      --bad: #FF9D9D;
+      --bad-bg: #402429;
+      --margin: #7C4B4D;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { min-height: 100%; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      padding-top: max(14px, env(safe-area-inset-top, 0px));
+      padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    h1, h2, h3, p { margin: 0; }
+    .display { font-family: var(--font-display); font-weight: 400; letter-spacing: .01em; }
+
+    .wrap { max-width: 880px; margin: 0 auto; position: relative; }
+    @media (min-width: 980px) {
+      .wrap::before {
+        content: "";
+        position: absolute;
+        left: -26px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--margin);
+        opacity: .8;
+      }
+    }
+
+    /* ====== HIỂN THỊ CÔNG THỨC TOÁN HỌC CHUẨN ====== */
+    .math {
+      font-family: 'Cambria Math', 'STIXGeneral', 'Times New Roman', 'Be Vietnam Pro', serif;
+      font-size: 1.08em;
+      line-height: 1.95;
+      font-variant-numeric: lining-nums;
+    }
+    .math sub, .math sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .math sup { top: -0.44em; }
+    .math sub { bottom: -0.22em; }
+
+    /* Chỉ số trên và dưới xếp thẳng cột (ví dụ x₁², y₂²) */
+    .subsup {
+      display: inline-flex;
+      flex-direction: column-reverse;
+      vertical-align: -0.24em;
+      line-height: 0.9;
+      margin-left: 0.04em;
+      margin-right: 0.06em;
+      font-size: 0.72em;
+      text-align: left;
+    }
+    .subsup > span {
+      display: block;
+      line-height: 1.08;
+    }
+
+    /* Mũi tên vectơ cân đối cho cả 1 chữ cái (a, u, v, 0) và 2 chữ cái (AB, MN) */
+    .vec {
+      position: relative;
+      display: inline-block;
+      min-width: 0.68em;
+      text-align: center;
+      padding-top: 0.44em;
+      margin: 0 0.1em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .vec::before {
+      content: "";
+      position: absolute;
+      top: 0.21em;
+      left: 0.04em;
+      right: 0.22em;
+      height: 0.08em;
+      background: currentColor;
+    }
+    .vec::after {
+      content: "";
+      position: absolute;
+      top: 0.10em;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: 0.15em solid transparent;
+      border-bottom: 0.15em solid transparent;
+      border-left: 0.26em solid currentColor;
+    }
+
+    /* Phân số có khoảng thoáng để không chạm dấu mũ hoặc mũi tên vectơ */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0.15em 0.18em;
+      font-size: 0.92em;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .frac .num { border-bottom: 1.5px solid currentColor; padding: 0.18em 0.35em 0.16em; }
+    .frac .den { padding: 0.25em 0.35em 0.08em; }
+
+    /* Căn bậc hai dùng SVG co giãn 100% theo chiều cao biểu thức trên mọi trình duyệt */
+    .sqrt {
+      position: relative;
+      display: inline-block;
+      padding-left: 0.72em;
+      vertical-align: middle;
+      white-space: nowrap;
+      margin: 0.12em 0.12em;
+      line-height: 1.35;
+    }
+    .sq-sign {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0.72em;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .sqrt .rad {
+      display: inline-block;
+      border-top: 1.5px solid currentColor;
+      padding: 0.28em 0.22em 0.06em 0.1em;
+      line-height: 1.3;
+    }
+
+    /* Dấu phủ định mệnh đề P(x) rõ nét, không chạm chữ */
+    .over {
+      display: inline-block;
+      border-top: 1.4px solid currentColor;
+      padding-top: 0.08em;
+      line-height: 1.08;
+    }
+    .nowrap { white-space: nowrap; }
+
+    /* Thanh trên cùng */
+    .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; min-width: 0; }
+    .brand-mark {
+      width: 44px; height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      display: grid; place-items: center;
+      background: var(--card);
+      color: var(--accent);
+      flex: none;
+    }
+    .brand-name { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; white-space: nowrap; }
+    .brand-sub {
+      font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--ink-2); border: 1.5px solid var(--line); border-radius: 4px;
+      padding: 2px 7px; white-space: nowrap;
+    }
+    .tabs {
+      display: flex; gap: 4px; background: var(--card);
+      border: 2px solid var(--line); border-radius: 10px; padding: 3px;
+    }
+    .tab {
+      border: 0; background: transparent; padding: 7px 16px;
+      border-radius: 7px; font-weight: 600; font-size: .92rem; color: var(--ink-2);
+    }
+    .tab[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+    .icon-btn {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border: 2px solid var(--line); background: var(--card); border-radius: 10px; color: var(--ink);
+    }
+
+    /* Thành phần chung */
+    .slip { background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+    .eyebrow {
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink-2);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent);
+      font-weight: 700; padding: 12px 22px; border-radius: 10px; font-size: 1rem;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { cursor: not-allowed; }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover:not(:disabled) { border-color: var(--ink-2); filter: none; }
+    .btn.big { padding: 15px 30px; font-size: 1.08rem; }
+
+    /* Màn hình chính */
+    .hero { padding: 6px 0 22px; }
+    .hero h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.04; max-width: 15ch; }
+    .hero p { margin-top: 12px; color: var(--ink-2); max-width: 58ch; }
+    .setup { display: grid; gap: 22px; padding: 22px; }
+    .group > .eyebrow { display: block; margin-bottom: 10px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid var(--line); background: transparent;
+      border-radius: 999px; padding: 7px 14px; font-size: .9rem; font-weight: 500;
+    }
+    .chip .n { font-size: .78rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .chip[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      font-weight: 600;
+    }
+    .chip[aria-pressed="true"]::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    }
+    .link-btn {
+      background: none; border: 0; padding: 4px 0; color: var(--accent);
+      font-weight: 600; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode {
+      text-align: left; border: 2px solid var(--line); background: transparent;
+      border-radius: 10px; padding: 13px 15px; display: grid; gap: 2px;
+    }
+    .mode b { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.15; }
+    .mode span { font-size: .85rem; color: var(--ink-2); }
+    .mode[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+    .seg { display: inline-flex; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .seg button {
+      border: 0; background: transparent; padding: 8px 20px;
+      font-weight: 600; font-variant-numeric: tabular-nums;
+    }
+    .seg button + button { border-left: 2px solid var(--line); }
+    .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .start-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .start-row .hint { font-size: .85rem; color: var(--ink-2); }
+
+    .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .mini { padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+    .mini h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; }
+    .mini ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .mini li {
+      font-size: .88rem; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 6px;
+    }
+    .mini li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mini li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .mini .empty { font-size: .88rem; color: var(--ink-2); }
+
+    /* Màn hình chơi */
+    .hud { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: end; margin-bottom: 10px; }
+    .hud .q-count { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+    .hud .q-count small { font-size: 1rem; color: var(--ink-2); }
+    .hud-right { display: flex; align-items: center; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
+    .stat { display: grid; justify-items: end; line-height: 1.1; }
+    .stat .v { font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .stat .k { font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+    .hearts { display: flex; gap: 3px; color: var(--pen-red); }
+    .hearts svg.off { opacity: .22; }
+    .bars { grid-column: 1 / -1; display: grid; gap: 6px; }
+    .bar { height: 8px; background: color-mix(in srgb, var(--ink) 10%, transparent); border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+    .bar.timer > i { transition: none; }
+    .bar.timer.low > i { background: var(--pen-red); }
+
+    .card { padding: 22px; display: grid; gap: 16px; }
+    .qtype {
+      display: inline-flex; width: fit-content; font-size: .74rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+      border: 2px solid var(--accent); border-radius: 5px; padding: 2px 9px;
+    }
+    .q-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .q-main { flex: 1 1 360px; min-width: 0; display: grid; gap: 12px; }
+    .qfig {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qfig svg { display: block; max-width: 100%; height: auto; }
+    .prompt { font-size: 1.18rem; line-height: 1.65; font-weight: 600; }
+    .stage {
+      font-size: 1.24rem;
+      padding: 16px;
+      text-align: center;
+      border: 2px dashed var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+      background: color-mix(in srgb, var(--grid) 35%, transparent);
+    }
+    .note { font-size: .88rem; color: var(--ink-2); }
+
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opts.tf { grid-template-columns: 1fr 1fr; }
+    .opt {
+      position: relative; text-align: left; display: flex; align-items: center; gap: 12px;
+      min-width: 0; border: 2px solid var(--line); background: var(--card);
+      border-radius: 10px; padding: 10px 14px; min-height: 66px;
+    }
+    .opt:hover:not([disabled]) { border-color: var(--accent); }
+    .opt .key {
+      flex: none; width: 30px; height: 30px; border: 2px solid var(--line); border-radius: 6px;
+      display: grid; place-items: center; font-family: var(--font-display); font-size: 1.15rem; color: var(--ink-2);
+    }
+    .opt .tx { flex: 1; min-width: 0; overflow-x: auto; font-size: 1.04rem; padding: 8px 2px; line-height: 2; }
+    .opt .mark { flex: none; width: 24px; height: 24px; display: none; }
+    .opt.ok { border-color: var(--good); background: var(--good-bg); }
+    .opt.ok .key { border-color: var(--good); color: var(--good); }
+    .opt.ok .mok { display: block; color: var(--good); }
+    .opt.no { border-color: var(--bad); background: var(--bad-bg); }
+    .opt.no .key { border-color: var(--bad); color: var(--bad); }
+    .opt.no .mno { display: block; color: var(--bad); }
+    .opt[disabled] { cursor: default; }
+    .opt[disabled]:not(.ok):not(.no) { opacity: .55; }
+    .opts.tf .opt { justify-content: center; min-height: 58px; font-weight: 700; font-size: 1.1rem; }
+
+    .fb { display: none; border-radius: 10px; padding: 14px 16px; gap: 10px; border: 2px solid var(--line); }
+    .fb.show { display: grid; }
+    .fb.good { border-color: var(--good); background: var(--good-bg); }
+    .fb.bad { border-color: var(--bad); background: var(--bad-bg); }
+    .fb .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .fb .head b { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; line-height: 1.1; }
+    .fb.good .head b { color: var(--good); }
+    .fb.bad .head b { color: var(--bad); }
+    .fb .pts { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fb .ans { overflow-x: auto; }
+    .fb .ans .lbl {
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink-2); display: block; margin-bottom: 4px;
+    }
+    .fb .next-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .kbd-hint { font-size: .8rem; color: var(--ink-2); }
+    .quit { margin-top: 14px; text-align: center; }
+
+    /* Màn hình kết quả */
+    .result { padding: 26px 22px; display: grid; gap: 22px; }
+    .score-row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+    .mark-score {
+      position: relative; width: 190px; height: 118px;
+      display: grid; place-items: center; color: var(--pen-red); flex: none;
+    }
+    .mark-score svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .mark-score .num { font-family: var(--font-display); font-size: 3.6rem; line-height: 1; transform: rotate(-5deg); }
+    .mark-score .num small { font-size: 1.5rem; }
+    .result h2 { font-family: var(--font-display); font-weight: 400; font-size: 2.1rem; line-height: 1.1; }
+    .facts { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; }
+    .facts div { display: grid; line-height: 1.2; }
+    .facts b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .facts span { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+    .miss-list { display: grid; gap: 10px; }
+    .miss { border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+    .miss h3 { font-size: .94rem; font-weight: 600; }
+    .miss .f { overflow-x: auto; font-size: 1.06rem; padding: 4px 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Sổ tay công thức */
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .field {
+      flex: 1 1 200px; min-width: 0; border: 2px solid var(--line);
+      background: var(--card); border-radius: 10px; padding: 10px 14px; font: inherit; color: var(--ink);
+    }
+    select.field { flex: 0 1 240px; }
+    .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 500; cursor: pointer; }
+    .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .sec { margin-top: 22px; }
+    .sec h2 {
+      font-family: var(--font-display); font-weight: 400; font-size: 1.7rem;
+      margin-bottom: 8px; display: flex; align-items: baseline; gap: 10px;
+    }
+    .sec h2 small { font-family: var(--font-body); font-size: .78rem; color: var(--ink-2); }
+    .rows { display: grid; gap: 8px; }
+    .row {
+      background: var(--card); border: 2px solid var(--line); border-radius: 10px;
+      padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 6px 18px; align-items: center;
+    }
+    .row h3 { font-size: .94rem; font-weight: 600; }
+    .row .rf { overflow-x: auto; font-size: 1.06rem; padding: 6px 2px; line-height: 2; }
+    .row .note { grid-column: 1 / -1; }
+    .row-fig {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 4px;
+    }
+    .row-fig svg {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      padding: 4px;
+    }
+    .cover .row { cursor: pointer; }
+    .cover .row .rf { filter: blur(9px); transition: filter .2s; user-select: none; }
+    .cover .row.shown .rf { filter: none; user-select: auto; }
+    .empty-note { padding: 26px; text-align: center; color: var(--ink-2); }
+
+    /* Huy hiệu */
+    .bx { margin-top: 16px; padding: 18px; display: grid; gap: 14px; }
+    .bx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+    .bx-head h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; }
+    .bx-head p { font-size: .86rem; color: var(--ink-2); max-width: 54ch; }
+    .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .badge {
+      border: 2px solid var(--line); border-radius: 12px; background: transparent;
+      padding: 12px 10px; display: grid; justify-items: center; align-content: start;
+      gap: 5px; text-align: center; min-width: 0;
+    }
+    .badge svg { width: 62px; height: 62px; }
+    .badge b { font-family: var(--font-display); font-weight: 400; font-size: 1.18rem; line-height: 1.1; }
+    .badge .cond { font-size: .76rem; color: var(--ink-2); line-height: 1.35; }
+    .badge .when { font-size: .74rem; font-weight: 700; color: var(--accent); }
+    .badge.locked svg { filter: grayscale(1); opacity: .32; }
+    .badge.got { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+    .badge.got:hover { filter: brightness(1.04); }
+    .tier { font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+    .newb-list { display: grid; gap: 10px; }
+    .newb {
+      display: flex; align-items: center; gap: 14px; border: 2px solid var(--accent);
+      border-radius: 12px; padding: 12px 14px;
+      background: color-mix(in srgb, var(--accent) 9%, transparent); flex-wrap: wrap;
+    }
+    .newb svg { width: 56px; height: 56px; flex: none; }
+    .newb .t { flex: 1 1 180px; min-width: 0; }
+    .newb .t b { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; display: block; line-height: 1.1; }
+    .newb .t span { font-size: .84rem; color: var(--ink-2); }
+    .foot { text-align: center; margin-top: 18px; }
+
+    /* Giấy chứng nhận */
+    .cert-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cert-tools .field { flex: 1 1 200px; }
+    .cert {
+      background: var(--card); border: 4px double var(--ink); border-radius: 14px;
+      padding: 26px 22px; display: grid; gap: 10px; justify-items: center;
+      text-align: center; max-width: 600px; margin: 0 auto;
+    }
+    .cert svg.big { width: 112px; height: 112px; }
+    .cert h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1.05; }
+    .cert .who { font-family: var(--font-display); font-size: clamp(1.5rem, 5.5vw, 2rem); line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; }
+    .cert .what { font-size: 1rem; max-width: 44ch; }
+    .cert .meta { display: flex; gap: 8px 20px; flex-wrap: wrap; justify-content: center; font-size: .86rem; color: var(--ink-2); }
+    .cert .code {
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.3rem; font-weight: 700;
+      letter-spacing: .12em; color: var(--pen-red); border: 2px dashed var(--pen-red);
+      border-radius: 8px; padding: 6px 14px;
+    }
+    .cert .need { color: var(--pen-red); font-weight: 600; font-size: .92rem; }
+    .cert-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .cert-msg { text-align: center; font-size: .88rem; color: var(--ink-2); margin-top: 10px; max-width: 60ch; margin-inline: auto; }
+
+    /* Giáo viên kiểm tra mã */
+    .verify { padding: 20px; display: grid; gap: 12px; max-width: 600px; }
+    .verify label { display: grid; gap: 4px; font-size: .86rem; font-weight: 600; }
+    .verify .field, .verify select.field { flex: none; width: 100%; }
+    .vres { border-radius: 10px; padding: 12px 14px; border: 2px solid var(--line); font-weight: 600; }
+    .vres.good { border-color: var(--good); background: var(--good-bg); color: var(--good); }
+    .vres.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+
+    @media (max-width: 640px) {
+      .modes, .side { grid-template-columns: 1fr; }
+      .opts { grid-template-columns: 1fr; }
+      .opts.tf { grid-template-columns: 1fr 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .card, .setup, .result { padding: 16px; }
+      .stage { font-size: 1.12rem; }
+      .prompt { font-size: 1.06rem; }
+      .tabs { order: 3; width: 100%; }
+      .tab { flex: 1; }
+      .mark-score { width: 160px; height: 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bar > i, .cover .row .rf { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="22" viewBox="0 0 40 28">
+            <path d="M4 22 L17 6 L34 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="4" y1="22" x2="35" y2="22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="37,22 30,18.5 30,25.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Đua Công Thức</span>
+        <span class="brand-sub">Toán 10 · HK1</span>
+      </div>
+      <nav class="tabs" aria-label="Chọn màn hình">
+        <button class="tab" data-tab="choi" aria-current="true">Chơi</button>
+        <button class="tab" data-tab="so-tay" aria-current="false">Sổ tay</button>
+      </nav>
+      <button id="theme" class="icon-btn" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng / tối">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <!-- MÀN HÌNH CHÍNH -->
+      <section id="view-home" aria-label="Chuẩn bị lượt chơi">
+        <div class="hero">
+          <h1 class="display">Chọn đúng công thức trước khi hết giờ</h1>
+          <p><span id="total-count">20</span> công thức trọng tâm Toán 10 để ôn thi cuối học kì 1: Mệnh đề – Tập hợp, Cực trị miền đa giác nghiệm, Hệ thức lượng trong tam giác (Côsin, Sin, Diện tích, Heron, bán kính nội tiếp), Vectơ và Tích vô hướng trong mặt phẳng tọa độ Oxy.</p>
+        </div>
+
+        <div class="slip setup">
+          <div class="group">
+            <span class="eyebrow">Phần ôn</span>
+            <div class="chips" id="chips"></div>
+            <div style="margin-top:8px">
+              <button class="link-btn" id="all-ch" type="button">Chọn tất cả</button> &nbsp;
+              <button class="link-btn" id="no-ch" type="button">Bỏ chọn hết</button>
+            </div>
+          </div>
+
+          <div class="group">
+            <span class="eyebrow">Chế độ</span>
+            <div class="modes">
+              <button class="mode" data-mode="challenge" aria-pressed="true" type="button">
+                <b>Thử thách</b>
+                <span>Có đồng hồ, 3 mạng, điểm thưởng theo tốc độ và chuỗi đúng liên tiếp.</span>
+              </button>
+              <button class="mode" data-mode="practice" aria-pressed="false" type="button">
+                <b>Luyện tập</b>
+                <span>Không giới hạn thời gian, không mất mạng. Phù hợp khi mới ôn thuộc công thức.</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="start-row">
+            <button class="btn big" id="start" type="button">Bắt đầu</button>
+            <span class="hint" id="start-hint"></span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="slip mini"><h2>Kỷ lục của bạn</h2><div id="best"></div></div>
+          <div class="slip mini"><h2>Hay nhầm nhất</h2><div id="weak"></div></div>
+        </div>
+
+        <div class="slip bx">
+          <div class="bx-head">
+            <h2>Bộ sưu tập huy hiệu <small class="tier" id="bx-count"></small></h2>
+            <p>Huy hiệu chỉ tính ở chế độ Thử thách (trừ Khởi động và Chăm chỉ). Bấm vào huy hiệu đã đạt để mở giấy chứng nhận, ghi tên và lớp rồi gửi giáo viên để xét điểm cộng.</p>
+          </div>
+          <div class="badge-grid" id="badge-grid"></div>
+        </div>
+
+        <p class="foot"><a class="link-btn" href="#giao-vien">Dành cho giáo viên: kiểm tra mã huy hiệu</a></p>
+      </section>
+
+      <!-- MÀN HÌNH CHƠI -->
+      <section id="view-play" hidden aria-label="Đang chơi">
+        <div class="hud">
+          <div class="q-count"><span id="q-no">1</span><small> / <span id="q-total">10</span></small></div>
+          <div class="hud-right">
+            <div class="stat" id="streak-box" hidden><span class="v" id="streak">×0</span><span class="k">Chuỗi</span></div>
+            <div class="stat"><span class="v" id="score">0</span><span class="k">Điểm</span></div>
+            <div class="hearts" id="hearts" aria-label="Số mạng còn lại"></div>
+          </div>
+          <div class="bars">
+            <div class="bar" aria-hidden="true"><i id="progress"></i></div>
+            <div class="bar timer" id="timer-bar" aria-hidden="true"><i id="timer"></i></div>
+          </div>
+        </div>
+
+        <div class="slip card" id="card" aria-live="polite">
+          <span class="qtype" id="qtype"></span>
+          <div class="q-body">
+            <div class="q-main">
+              <div class="prompt math" id="prompt"></div>
+              <div class="stage math" id="stage" hidden></div>
+              <div class="note math" id="qnote" hidden></div>
+            </div>
+            <div class="qfig" id="qfig" hidden></div>
+          </div>
+
+          <div class="opts" id="opts"></div>
+
+          <div class="fb" id="fb" role="status">
+            <div class="head"><b id="fb-title"></b><span class="pts" id="fb-pts"></span></div>
+            <div class="ans math" id="fb-ans"></div>
+            <div class="note math" id="fb-tip"></div>
+            <div class="next-row">
+              <span class="kbd-hint">Phím tắt: 1–4 (hoặc A–D) để chọn, Enter để qua câu</span>
+              <button class="btn" id="next" type="button">Câu tiếp</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quit"><button class="link-btn" id="quit" type="button">Thoát lượt này</button></div>
+      </section>
+
+      <!-- MÀN HÌNH KẾT QUẢ -->
+      <section id="view-result" hidden aria-label="Kết quả">
+        <div class="slip result">
+          <div class="score-row">
+            <div class="mark-score" aria-label="Điểm của lượt chơi">
+              <svg viewBox="0 0 190 118" aria-hidden="true">
+                <path d="M30 64C14 30 78 6 128 14c46 8 62 46 24 74-34 25-110 20-124-18-5-13 2-26 16-34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="num"><span id="res-score10">0</span><small>/10</small></span>
+            </div>
+            <div>
+              <h2 id="res-title">Kết quả</h2>
+              <div class="facts">
+                <div><b id="res-correct">0</b><span>Câu đúng</span></div>
+                <div><b id="res-points">0</b><span>Điểm</span></div>
+                <div><b id="res-streak">0</b><span>Chuỗi dài nhất</span></div>
+              </div>
+              <p class="note" id="res-best" style="margin-top:10px"></p>
+            </div>
+          </div>
+
+          <div id="res-badges" hidden>
+            <span class="eyebrow" style="display:block;margin-bottom:10px">Huy hiệu mới</span>
+            <div class="newb-list" id="newb-list"></div>
+          </div>
+
+          <div id="res-miss-wrap">
+            <span class="eyebrow" style="display:block;margin-bottom:10px">Công thức cần nhớ lại</span>
+            <div class="miss-list" id="miss-list"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="again" type="button">Chơi lại</button>
+            <button class="btn ghost" id="retry-miss" type="button">Ôn lại câu sai</button>
+            <button class="btn ghost" id="to-notes" type="button">Xem sổ tay</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GIẤY CHỨNG NHẬN -->
+      <section id="view-cert" hidden aria-label="Giấy chứng nhận huy hiệu">
+        <div class="cert-tools">
+          <input class="field" id="pf-name" type="text" maxlength="40" placeholder="Họ và tên (có dấu)" aria-label="Họ và tên" autocomplete="name" />
+          <input class="field" id="pf-class" type="text" maxlength="8" placeholder="Lớp, ví dụ 10A5" aria-label="Lớp" />
+        </div>
+        <div class="cert" id="cert"></div>
+        <div class="cert-actions">
+          <button class="btn" id="cert-save" type="button">Lưu ảnh giấy chứng nhận</button>
+          <button class="btn ghost" id="cert-back" type="button">Quay lại</button>
+        </div>
+        <p class="cert-msg" id="cert-msg">Lưu ảnh (hoặc chụp màn hình) giấy này rồi gửi giáo viên. Mã xác nhận gắn với tên và lớp, đổi tên thì mã cũng đổi.</p>
+      </section>
+
+      <!-- GIÁO VIÊN KIỂM TRA MÃ -->
+      <section id="view-verify" hidden aria-label="Kiểm tra mã huy hiệu">
+        <div class="hero" style="padding-bottom:14px">
+          <h1 class="display" style="font-size:clamp(2rem,6vw,3rem)">Kiểm tra mã huy hiệu</h1>
+          <p>Nhập đúng họ tên, lớp và huy hiệu ghi trên giấy chứng nhận của học sinh (gõ có dấu hay không dấu đều được), rồi nhập mã xác nhận.</p>
+        </div>
+        <form class="slip verify" id="vform">
+          <label>Họ và tên<input class="field" id="v-name" type="text" required /></label>
+          <label>Lớp<input class="field" id="v-class" type="text" required /></label>
+          <label>Huy hiệu<select class="field" id="v-badge"></select></label>
+          <label>Mã xác nhận<input class="field" id="v-code" type="text" required placeholder="VD: AB3K-9QXZ" style="text-transform:uppercase" /></label>
+          <button class="btn" type="submit">Kiểm tra</button>
+          <div class="vres" id="v-res" hidden></div>
+        </form>
+      </section>
+
+      <!-- SỔ TAY CÔNG THỨC -->
+      <section id="view-notes" hidden aria-label="Sổ tay công thức">
+        <div class="hero" style="padding-bottom:14px">
+          <h1 class="display" style="font-size:clamp(2rem,6vw,3rem)">Sổ tay công thức Toán 10</h1>
+          <p>Đọc theo từng phần. Bật chế độ che công thức để tự kiểm tra: bấm vào dòng nào thì công thức dòng đó hiện ra.</p>
+        </div>
+        <div class="tools">
+          <input class="field" id="search" type="search" placeholder="Tìm công thức, ví dụ: côsin, heron, tích vô hướng" aria-label="Tìm công thức" />
+          <select class="field" id="notes-ch" aria-label="Lọc theo phần"></select>
+          <label class="toggle"><input type="checkbox" id="cover" /> Che công thức</label>
+        </div>
+        <div id="notes-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Hàm định dạng công thức Toán 10 ---------- */
+      const f = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+      const v = (x) => `<span class="vec">${x}</span>`;
+      const sq = (x) => `<span class="sqrt"><svg class="sq-sign" viewBox="0 0 12 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 13.8 L3.4 13.8 L6.2 22.8 L11.4 0.6 L12.2 0.6" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rad">${x}</span></span>`;
+      const sp = (base, sub, sup) => `${base}<span class="subsup"><span>${sub}</span><span>${sup}</span></span>`;
+
+      /* ---------- Hình vẽ SVG minh họa ---------- */
+      const SVGS = {
+        triangleABC: `
+          <svg viewBox="0 0 200 126" width="186" height="117" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="72,24 24,100 176,100" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M61.3,40.9 A20,20 0 0,0 88.1,35.8" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="72" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#dc2626">A</text>
+            <text x="13" y="107" font-size="13" font-weight="bold" fill="#0f172a">B</text>
+            <text x="181" y="107" font-size="13" font-weight="bold" fill="#0f172a">C</text>
+            <text x="100" y="117" font-size="13.5" font-style="italic" font-weight="bold" text-anchor="middle" fill="#1d4ed8">a</text>
+            <text x="134" y="56" font-size="13.5" font-style="italic" font-weight="bold" fill="#1d4ed8">b</text>
+            <text x="34" y="57" font-size="13.5" font-style="italic" font-weight="bold" fill="#1d4ed8">c</text>
+          </svg>`,
+
+        circumcircle: `
+          <svg viewBox="0 0 200 128" width="186" height="119" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="64" r="46" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <polygon points="84.3,20.8 62.3,90.4 141.7,83.4" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+            <line x1="100" y1="64" x2="141.7" y2="83.4" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4,2"/>
+            <circle cx="100" cy="64" r="2.6" fill="#dc2626"/>
+            <text x="90" y="63" font-size="12" font-weight="bold" fill="#dc2626">O</text>
+            <text x="122" y="69" font-size="12" font-style="italic" font-weight="bold" fill="#dc2626">R</text>
+            <text x="80" y="14" font-size="12.5" font-weight="bold" fill="#0f172a">A</text>
+            <text x="49" y="98" font-size="12.5" font-weight="bold" fill="#0f172a">B</text>
+            <text x="148" y="89" font-size="12.5" font-weight="bold" fill="#0f172a">C</text>
+            <text x="103" y="100" font-size="12.5" font-style="italic" font-weight="bold" fill="#1d4ed8">a</text>
+            <text x="122" y="47" font-size="12.5" font-style="italic" font-weight="bold" fill="#1d4ed8">b</text>
+            <text x="61" y="52" font-size="12.5" font-style="italic" font-weight="bold" fill="#1d4ed8">c</text>
+          </svg>`,
+
+        incircle: `
+          <svg viewBox="0 0 196 130" width="184" height="122" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="98,18 28,106 168,106" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="98" cy="72.24" r="33.76" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.7"/>
+            <line x1="98" y1="72.24" x2="98" y2="106" stroke="#dc2626" stroke-width="1.7"/>
+            <polyline points="98,99 105,99 105,106" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+            <circle cx="98" cy="72.24" r="2.5" fill="#dc2626"/>
+            <text x="98" y="13" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text>
+            <text x="16" y="112" font-size="12.5" font-weight="bold" fill="#0f172a">B</text>
+            <text x="173" y="112" font-size="12.5" font-weight="bold" fill="#0f172a">C</text>
+            <text x="103" y="71" font-size="12" font-weight="bold" fill="#dc2626">I</text>
+            <text x="103" y="93" font-size="12.5" font-style="italic" font-weight="bold" fill="#dc2626">r</text>
+            <text x="68" y="121" font-size="12.5" font-style="italic" fill="#475569">a</text>
+            <text x="143" y="57" font-size="12.5" font-style="italic" fill="#475569">b</text>
+            <text x="49" y="57" font-size="12.5" font-style="italic" fill="#475569">c</text>
+          </svg>`,
+
+        triangleVec: `
+          <svg viewBox="0 0 200 118" width="186" height="110" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlk1" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#0f172a"/>
+              </marker>
+              <marker id="arrBlu1" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <line x1="26" y1="94" x2="97.8" y2="26.1" stroke="#0f172a" stroke-width="2" marker-end="url(#arrBlk1)"/>
+            <line x1="100" y1="24" x2="167.9" y2="91.9" stroke="#0f172a" stroke-width="2" marker-end="url(#arrBlk1)"/>
+            <line x1="26" y1="94" x2="166" y2="94" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlu1)"/>
+            <circle cx="26" cy="94" r="3" fill="#0f172a"/>
+            <circle cx="100" cy="24" r="3" fill="#0f172a"/>
+            <circle cx="170" cy="94" r="3" fill="#1d4ed8"/>
+            <text x="13" y="100" font-size="12.5" font-weight="bold" fill="#0f172a">M</text>
+            <text x="100" y="15" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">N</text>
+            <text x="176" y="100" font-size="12.5" font-weight="bold" fill="#1d4ed8">P</text>
+          </svg>`,
+
+        parallelogram: `
+          <svg viewBox="0 0 200 120" width="186" height="112" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlk2" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#0f172a"/>
+              </marker>
+              <marker id="arrBlu2" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <polyline points="60,26 166,26 134,96" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <line x1="28" y1="96" x2="131" y2="96" stroke="#0f172a" stroke-width="2" marker-end="url(#arrBlk2)"/>
+            <line x1="28" y1="96" x2="58.7" y2="28.7" stroke="#0f172a" stroke-width="2" marker-end="url(#arrBlk2)"/>
+            <line x1="28" y1="96" x2="163.3" y2="27.4" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlu2)"/>
+            <circle cx="28" cy="96" r="2.8" fill="#0f172a"/>
+            <circle cx="134" cy="96" r="2.8" fill="#0f172a"/>
+            <circle cx="60" cy="26" r="2.8" fill="#0f172a"/>
+            <circle cx="166" cy="26" r="2.8" fill="#1d4ed8"/>
+            <text x="15" y="103" font-size="12.5" font-weight="bold" fill="#0f172a">P</text>
+            <text x="139" y="104" font-size="12.5" font-weight="bold" fill="#0f172a">Q</text>
+            <text x="172" y="25" font-size="12.5" font-weight="bold" fill="#1d4ed8">R</text>
+            <text x="50" y="20" font-size="12.5" font-weight="bold" fill="#0f172a">S</text>
+          </svg>`,
+
+        midpoint: `
+          <svg viewBox="0 0 200 124" width="186" height="115" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlkM" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#0f172a"/>
+              </marker>
+              <marker id="arrBluM" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <line x1="28" y1="94" x2="168" y2="94" stroke="#64748b" stroke-width="1.8"/>
+            <line x1="63" y1="90" x2="63" y2="98" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="133" y1="90" x2="133" y2="98" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="78" y1="22" x2="29.7" y2="91.5" stroke="#0f172a" stroke-width="1.9" marker-end="url(#arrBlkM)"/>
+            <line x1="78" y1="22" x2="165.7" y2="92.1" stroke="#0f172a" stroke-width="1.9" marker-end="url(#arrBlkM)"/>
+            <line x1="78" y1="22" x2="97.2" y2="91.1" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBluM)"/>
+            <circle cx="28" cy="94" r="2.8" fill="#0f172a"/>
+            <circle cx="168" cy="94" r="2.8" fill="#0f172a"/>
+            <circle cx="98" cy="94" r="3" fill="#1d4ed8"/>
+            <circle cx="78" cy="22" r="2.8" fill="#0f172a"/>
+            <text x="78" y="14" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">O</text>
+            <text x="15" y="100" font-size="12.5" font-weight="bold" fill="#0f172a">A</text>
+            <text x="174" y="100" font-size="12.5" font-weight="bold" fill="#0f172a">B</text>
+            <text x="98" y="112" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#1d4ed8">I</text>
+          </svg>`,
+
+        centroid: `
+          <svg viewBox="0 0 200 124" width="186" height="115" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="90,18 28,98 172,98" fill="#f8fafc" stroke="#0f172a" stroke-width="1.9" stroke-linejoin="round"/>
+            <line x1="90" y1="18" x2="100" y2="98" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="4,2"/>
+            <line x1="28" y1="98" x2="131" y2="58" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2"/>
+            <line x1="172" y1="98" x2="59" y2="58" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,2"/>
+            <line x1="64" y1="94" x2="64" y2="102" stroke="#64748b" stroke-width="1.4"/>
+            <line x1="136" y1="94" x2="136" y2="102" stroke="#64748b" stroke-width="1.4"/>
+            <circle cx="96.67" cy="71.33" r="3.2" fill="#dc2626"/>
+            <circle cx="100" cy="98" r="2.5" fill="#1d4ed8"/>
+            <text x="90" y="13" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#0f172a">A</text>
+            <text x="15" y="103" font-size="12.5" font-weight="bold" fill="#0f172a">B</text>
+            <text x="177" y="103" font-size="12.5" font-weight="bold" fill="#0f172a">C</text>
+            <text x="104" y="68" font-size="12.5" font-weight="bold" fill="#dc2626">G</text>
+            <text x="100" y="114" font-size="12" font-weight="bold" text-anchor="middle" fill="#1d4ed8">M</text>
+          </svg>`,
+
+        coordVec: `
+          <svg viewBox="0 0 204 126" width="190" height="117" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlu4" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <line x1="20" y1="102" x2="186" y2="102" stroke="#334155" stroke-width="1.4"/>
+            <line x1="38" y1="116" x2="38" y2="12" stroke="#334155" stroke-width="1.4"/>
+            <polygon points="189,102 182,99 182,105" fill="#334155"/>
+            <polygon points="38,9 35,16 41,16" fill="#334155"/>
+            <line x1="72" y1="78" x2="72" y2="102" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="72" y1="78" x2="38" y2="78" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="154" y1="30" x2="154" y2="102" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="154" y1="30" x2="38" y2="30" stroke="#94a3b8" stroke-dasharray="3,3"/>
+            <line x1="72" y1="78" x2="151.4" y2="31.5" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlu4)"/>
+            <circle cx="72" cy="78" r="3" fill="#0f172a"/>
+            <circle cx="154" cy="30" r="3" fill="#1d4ed8"/>
+            <text x="25" y="114" font-size="11.5" font-style="italic" fill="#0f172a">O</text>
+            <text x="184" y="115" font-size="11.5" font-style="italic" fill="#0f172a">x</text>
+            <text x="26" y="17" font-size="11.5" font-style="italic" fill="#0f172a">y</text>
+            <text x="65" y="114" font-size="11.5" font-style="italic" fill="#475569">x<tspan dy="3" font-size="8.5" font-style="normal">A</tspan></text>
+            <text x="147" y="114" font-size="11.5" font-style="italic" fill="#475569">x<tspan dy="3" font-size="8.5" font-style="normal">B</tspan></text>
+            <text x="17" y="81" font-size="11.5" font-style="italic" fill="#475569">y<tspan dy="3" font-size="8.5" font-style="normal">A</tspan></text>
+            <text x="17" y="33" font-size="11.5" font-style="italic" fill="#475569">y<tspan dy="3" font-size="8.5" font-style="normal">B</tspan></text>
+            <text x="60" y="72" font-size="12.5" font-weight="bold" fill="#0f172a">A</text>
+            <text x="159" y="27" font-size="12.5" font-weight="bold" fill="#1d4ed8">B</text>
+          </svg>`,
+
+        dotAngle: `
+          <svg viewBox="0 0 194 118" width="184" height="112" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrBlk3" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#0f172a"/>
+              </marker>
+              <marker id="arrBlu5" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+                <path d="M1,1.5 L9,5 L1,8.5 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+            <path d="M62,92 A28,28 0 0,0 52.2,70.7" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="34" y1="92" x2="168" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arrBlk3)"/>
+            <line x1="34" y1="92" x2="94" y2="22" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrBlu5)"/>
+            <circle cx="34" cy="92" r="2.8" fill="#0f172a"/>
+            <text x="68" y="79" font-size="13" font-style="italic" font-weight="bold" fill="#dc2626">α</text>
+            <text x="115" y="110" font-size="13.5" font-style="italic" font-weight="bold" fill="#0f172a">u</text>
+            <line x1="114" y1="98" x2="122" y2="98" stroke="#0f172a" stroke-width="1.2"/>
+            <polygon points="124,98 120,96 120,100" fill="#0f172a"/>
+            <text x="58" y="42" font-size="13.5" font-style="italic" font-weight="bold" fill="#1d4ed8">v</text>
+            <line x1="57" y1="30" x2="65" y2="30" stroke="#1d4ed8" stroke-width="1.2"/>
+            <polygon points="67,30 63,28 63,32" fill="#1d4ed8"/>
+          </svg>`
+      };
+
+      /* ---------- Danh sách chương Toán 10 HK1 ---------- */
+      const CH = [
+        { id: 'ds',  n: 'Mệnh đề, Tập hợp & BPT 2 ẩn' },
+        { id: 'htl', n: 'Hệ thức lượng trong Δ' },
+        { id: 'vec', n: 'Vectơ cơ bản' },
+        { id: 'tvh', n: 'Tọa độ & Tích vô hướng' }
+      ];
+
+      /* ---------- Ngân hàng 20 công thức trọng tâm Toán 10 HK1 ---------- */
+      const BANK = [];
+      function A(ch, n, t, b, o) {
+        BANK.push(Object.assign({ id: BANK.length, ch, n, t, b }, o || {}));
+      }
+
+      // Chương I & II: Mệnh đề, Tập hợp & Hệ BPT bậc nhất hai ẩn (4 câu)
+      A('ds',
+        `Phủ định của mệnh đề tổng quát “∀x ∈ X, P(x)”`,
+        `“∃x ∈ X, <span class="over">P(x)</span>”`,
+        [
+          `“∀x ∈ X, <span class="over">P(x)</span>”`,
+          `“∃x ∉ X, <span class="over">P(x)</span>”`,
+          `“∃x ∈ X, P(x)”`
+        ],
+        { note: `Đổi <b>∀ ↔ ∃</b>, giữ nguyên x ∈ X và phủ định P(x) (đổi dấu: &gt; ↔ ≤ ; &lt; ↔ ≥ ; = ↔ ≠).` }
+      );
+
+      A('ds',
+        `Định nghĩa hiệu của hai tập hợp A \\ B`,
+        `{x | x ∈ A và x ∉ B}`,
+        [
+          `{x | x ∈ A và x ∈ B}`,
+          `{x | x ∈ A hoặc x ∈ B}`,
+          `{x | x ∈ B và x ∉ A}`
+        ],
+        { note: `<b>A \\ B</b> gồm các phần tử thuộc A nhưng không thuộc B. (Giao A ∩ B dùng “và”, Hợp A ∪ B dùng “hoặc”).` }
+      );
+
+      A('ds',
+        `Công thức đếm số phần tử của hợp hai tập hợp hữu hạn A ∪ B`,
+        `n(A ∪ B) = n(A) + n(B) − n(A ∩ B)`,
+        [
+          `n(A ∪ B) = n(A) + n(B) + n(A ∩ B)`,
+          `n(A ∩ B) = n(A) + n(B) + n(A ∪ B)`,
+          `n(A \\ B) = n(A) + n(A ∩ B)`
+        ],
+        { note: `Số phần tử chỉ thuộc A là <b>n(A \\ B) = n(A) − n(A ∩ B)</b>.` }
+      );
+
+      A('ds',
+        `Vị trí đạt GTLN / GTNN của F(x; y) = ax + by trên miền đa giác nghiệm`,
+        `Tại một trong các đỉnh của đa giác nghiệm`,
+        [
+          `Tại gốc tọa độ O(0; 0)`,
+          `Tại trung điểm của các cạnh đa giác`,
+          `Tại một điểm bất kì bên trong đa giác`
+        ],
+        { noRev: true, note: `Tìm tọa độ <b>các đỉnh</b> của miền đa giác nghiệm rồi thay vào F(x; y) để kết luận GTLN hoặc GTNN.` }
+      );
+
+      // Chương III: Hệ thức lượng trong tam giác (6 câu)
+      A('htl',
+        `Định lí côsin trong ΔABC (tính cạnh a theo b, c và góc A)`,
+        `a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·cos&nbsp;A`,
+        [
+          `a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> + 2bc·cos&nbsp;A`,
+          `a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − bc·cos&nbsp;A`,
+          `a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·sin&nbsp;A`
+        ],
+        { svg: SVGS.triangleABC, note: `Nhớ dấu <b>TRỪ</b> và hệ số <b>2</b>. Tương tự cho b<sup>2</sup> và c<sup>2</sup>.` }
+      );
+
+      A('htl',
+        `Hệ quả Định lí côsin trong ΔABC (tính cos&nbsp;A theo ba cạnh a, b, c)`,
+        `cos&nbsp;A = ${f('b<sup>2</sup> + c<sup>2</sup> − a<sup>2</sup>', '2bc')}`,
+        [
+          `cos&nbsp;A = ${f('b<sup>2</sup> + c<sup>2</sup> + a<sup>2</sup>', '2bc')}`,
+          `cos&nbsp;A = ${f('a<sup>2</sup> − b<sup>2</sup> − c<sup>2</sup>', '2bc')}`,
+          `cos&nbsp;A = ${f('b<sup>2</sup> + c<sup>2</sup> − a<sup>2</sup>', 'bc')}`
+        ],
+        { svg: SVGS.triangleABC, note: `Tổng bình phương 2 cạnh kề trừ bình phương cạnh đối, chia 2 lần tích 2 cạnh kề.` }
+      );
+
+      A('htl',
+        `Định lí sin trong ΔABC (bán kính đường tròn ngoại tiếp R)`,
+        `${f('a', 'sin&nbsp;A')} = ${f('b', 'sin&nbsp;B')} = ${f('c', 'sin&nbsp;C')} = 2R`,
+        [
+          `${f('a', 'sin&nbsp;A')} = ${f('b', 'sin&nbsp;B')} = ${f('c', 'sin&nbsp;C')} = R`,
+          `${f('a', 'cos&nbsp;A')} = ${f('b', 'cos&nbsp;B')} = ${f('c', 'cos&nbsp;C')} = 2R`,
+          `a·sin&nbsp;A = b·sin&nbsp;B = c·sin&nbsp;C = 2R`
+        ],
+        { svg: SVGS.circumcircle, note: `Luôn nhớ tổng ba góc trong tam giác A + B + C = 180°.` }
+      );
+
+      A('htl',
+        `Diện tích S của ΔABC theo hai cạnh b, c và góc xen giữa A`,
+        `S = ${f(1, 2)}bc·sin&nbsp;A`,
+        [
+          `S = bc·sin&nbsp;A`,
+          `S = ${f(1, 2)}bc·cos&nbsp;A`,
+          `S = ${f(1, 2)}ab·sin&nbsp;A`
+        ],
+        { svg: SVGS.triangleABC, note: `Có hệ số ${f(1, 2)} và dùng <b>sin</b> góc xen giữa: S = ${f(1, 2)}bc·sin&nbsp;A = ${f(1, 2)}ca·sin&nbsp;B = ${f(1, 2)}ab·sin&nbsp;C.` }
+      );
+
+      A('htl',
+        `Công thức Heron tính diện tích S của ΔABC (nửa chu vi p)`,
+        `S = ${sq('p(p − a)(p − b)(p − c)')}`,
+        [
+          `S = ${sq('(p − a)(p − b)(p − c)')}`,
+          `S = ${f(1, 2)}${sq('p(p − a)(p − b)(p − c)')}`,
+          `S = p(p − a)(p − b)(p − c)`
+        ],
+        { given: `Với nửa chu vi p = ${f('a + b + c', 2)}.`, note: `Với nửa chu vi <b>p = ${f('a + b + c', 2)}</b>.` }
+      );
+
+      A('htl',
+        `Liên hệ diện tích S, nửa chu vi p và bán kính đường tròn nội tiếp r`,
+        `<span class="nowrap">S = pr</span> ⇒ <span class="nowrap">r = ${f('S', 'p')}</span>`,
+        [
+          `<span class="nowrap">S = ${f('p', 'r')}</span> ⇒ <span class="nowrap">r = ${f('p', 'S')}</span>`,
+          `<span class="nowrap">S = 2pr</span> ⇒ <span class="nowrap">r = ${f('S', '2p')}</span>`,
+          `<span class="nowrap">S = ${f(1, 2)}pr</span> ⇒ <span class="nowrap">r = ${f('2S', 'p')}</span>`
+        ],
+        { svg: SVGS.incircle, given: `Với nửa chu vi p = ${f('a + b + c', 2)}.`, note: `Bán kính đường tròn nội tiếp r = ${f('S', 'p')}.` }
+      );
+
+      // Chương IV (phần 1): Vectơ cơ bản (4 câu)
+      A('vec',
+        `Quy tắc ba điểm (cộng) và quy tắc hiệu với ba điểm M, N, P`,
+        `<span class="nowrap">${v('MN')} + ${v('NP')} = ${v('MP')}</span> và <span class="nowrap">${v('MN')} − ${v('MP')} = ${v('PN')}</span>`,
+        [
+          `<span class="nowrap">${v('MN')} + ${v('MP')} = ${v('NP')}</span> và <span class="nowrap">${v('MN')} − ${v('MP')} = ${v('NP')}</span>`,
+          `<span class="nowrap">${v('MN')} + ${v('NP')} = ${v('PM')}</span> và <span class="nowrap">${v('MN')} − ${v('MP')} = ${v('PN')}</span>`,
+          `<span class="nowrap">${v('MN')} + ${v('NP')} = ${v('MP')}</span> và <span class="nowrap">${v('MN')} − ${v('MP')} = ${v('NP')}</span>`
+        ],
+        { svg: SVGS.triangleVec, note: `Hiệu chung gốc đọc ngược từ sau ra trước: ${v('MN')} − ${v('MP')} = ${v('PN')}.` }
+      );
+
+      A('vec',
+        `Quy tắc hình bình hành PQRS`,
+        `${v('PQ')} + ${v('PS')} = ${v('PR')}`,
+        [
+          `${v('PQ')} + ${v('PS')} = ${v('QS')}`,
+          `${v('PQ')} + ${v('PS')} = ${v('SQ')}`,
+          `${v('PQ')} = ${v('RS')}`
+        ],
+        { svg: SVGS.parallelogram, note: `Hai vectơ chung gốc cộng lại bằng vectơ đường chéo xuất phát từ gốc đó.` }
+      );
+
+      A('vec',
+        `Hệ thức trung điểm I của đoạn thẳng AB với điểm O bất kì`,
+        `<span class="nowrap">${v('IA')} + ${v('IB')} = ${v('0')}</span> và <span class="nowrap">${v('OA')} + ${v('OB')} = 2${v('OI')}</span>`,
+        [
+          `<span class="nowrap">${v('IA')} − ${v('IB')} = ${v('0')}</span> và <span class="nowrap">${v('OA')} + ${v('OB')} = ${v('OI')}</span>`,
+          `<span class="nowrap">${v('IA')} + ${v('IB')} = ${v('AB')}</span> và <span class="nowrap">${v('OA')} + ${v('OB')} = 2${v('OI')}</span>`,
+          `<span class="nowrap">${v('IA')} + ${v('IB')} = ${v('0')}</span> và <span class="nowrap">${v('OA')} + ${v('OB')} = ${f(1, 2)}${v('OI')}</span>`
+        ],
+        { svg: SVGS.midpoint, note: `Hay ${v('OI')} = ${f(1, 2)}(${v('OA')} + ${v('OB')}).` }
+      );
+
+      A('vec',
+        `Hệ thức trọng tâm G của ΔABC (trung tuyến AM)`,
+        `<span class="nowrap">${v('GA')} + ${v('GB')} + ${v('GC')} = ${v('0')}</span> và <span class="nowrap">${v('AG')} = ${f(2, 3)}${v('AM')}</span>`,
+        [
+          `<span class="nowrap">${v('GA')} + ${v('GB')} + ${v('GC')} = ${v('0')}</span> và <span class="nowrap">${v('AG')} = ${f(1, 3)}${v('AM')}</span>`,
+          `<span class="nowrap">${v('GA')} + ${v('GB')} + ${v('GC')} = 3${v('AM')}</span> và <span class="nowrap">${v('AG')} = ${f(2, 3)}${v('AM')}</span>`,
+          `<span class="nowrap">${v('GA')} + ${v('GB')} + ${v('GC')} = ${v('0')}</span> và <span class="nowrap">${v('GM')} = ${f(2, 3)}${v('AM')}</span>`
+        ],
+        { svg: SVGS.centroid, note: `Với điểm O bất kì: <b>${v('OA')} + ${v('OB')} + ${v('OC')} = 3${v('OG')}</b>.` }
+      );
+
+      // Chương IV (phần 2): Tọa độ & Tích vô hướng (6 câu)
+      A('tvh',
+        `Tổng hai vectơ và độ dài |${v('a')}| của ${v('a')} = (x; y), ${v('b')} = (x&prime;; y&prime;) trong Oxy`,
+        `<span class="nowrap">${v('a')} + ${v('b')} = (x + x&prime;; y + y&prime;)</span> và <span class="nowrap">|${v('a')}| = ${sq('x<sup>2</sup> + y<sup>2</sup>')}</span>`,
+        [
+          `<span class="nowrap">${v('a')} + ${v('b')} = (x + y; x&prime; + y&prime;)</span> và <span class="nowrap">|${v('a')}| = ${sq('x<sup>2</sup> + y<sup>2</sup>')}</span>`,
+          `<span class="nowrap">${v('a')} + ${v('b')} = (x + x&prime;; y + y&prime;)</span> và <span class="nowrap">|${v('a')}| = x<sup>2</sup> + y<sup>2</sup></span>`,
+          `<span class="nowrap">${v('a')} + ${v('b')} = (xx&prime;; yy&prime;)</span> và <span class="nowrap">|${v('a')}| = ${sq('x<sup>2</sup> − y<sup>2</sup>')}</span>`
+        ],
+        { note: `Nhân một số với vectơ: <b>k${v('a')} = (kx; ky)</b>.` }
+      );
+
+      A('tvh',
+        `Tọa độ vectơ ${v('AB')} và độ dài đoạn AB khi biết A(x<sub>A</sub>; y<sub>A</sub>), B(x<sub>B</sub>; y<sub>B</sub>)`,
+        `<span class="nowrap">${v('AB')} = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>)</span> và <span class="nowrap">AB = ${sq('(x<sub>B</sub> − x<sub>A</sub>)<sup>2</sup> + (y<sub>B</sub> − y<sub>A</sub>)<sup>2</sup>')}</span>`,
+        [
+          `<span class="nowrap">${v('AB')} = (x<sub>A</sub> − x<sub>B</sub>; y<sub>A</sub> − y<sub>B</sub>)</span> và <span class="nowrap">AB = ${sq('(x<sub>A</sub> − x<sub>B</sub>)<sup>2</sup> + (y<sub>A</sub> − y<sub>B</sub>)<sup>2</sup>')}</span>`,
+          `<span class="nowrap">${v('AB')} = (x<sub>B</sub> + x<sub>A</sub>; y<sub>B</sub> + y<sub>A</sub>)</span> và <span class="nowrap">AB = ${sq('(x<sub>B</sub> + x<sub>A</sub>)<sup>2</sup> + (y<sub>B</sub> + y<sub>A</sub>)<sup>2</sup>')}</span>`,
+          `<span class="nowrap">${v('AB')} = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>)</span> và <span class="nowrap">AB = (x<sub>B</sub> − x<sub>A</sub>)<sup>2</sup> + (y<sub>B</sub> − y<sub>A</sub>)<sup>2</sup></span>`
+        ],
+        { svg: SVGS.coordVec, note: `Luôn lấy tọa độ <b>điểm sau trừ điểm trước</b>.` }
+      );
+
+      A('tvh',
+        `Tích vô hướng của hai vectơ ${v('u')}, ${v('v')} (Công thức 1: theo độ dài và góc)`,
+        `${v('u')} · ${v('v')} = |${v('u')}| · |${v('v')}| · cos(${v('u')}, ${v('v')})`,
+        [
+          `${v('u')} · ${v('v')} = |${v('u')}| · |${v('v')}| · sin(${v('u')}, ${v('v')})`,
+          `${v('u')} · ${v('v')} = |${v('u')}| + |${v('v')}| · cos(${v('u')}, ${v('v')})`,
+          `${v('u')} · ${v('v')} = ${f('|' + v('u') + '| · |' + v('v') + '|', 'cos(' + v('u') + ', ' + v('v') + ')')}`
+        ],
+        { svg: SVGS.dotAngle, note: `Dùng <b>cos</b> của góc xen giữa hai vectơ.` }
+      );
+
+      A('tvh',
+        `Tích vô hướng theo tọa độ (Công thức 2) và điều kiện ${v('a')} ⊥ ${v('b')}`,
+        `<span class="nowrap">${v('a')} · ${v('b')} = x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub></span> và <span class="nowrap">${v('a')} ⊥ ${v('b')} ⇔ x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub> = 0</span>`,
+        [
+          `<span class="nowrap">${v('a')} · ${v('b')} = x<sub>1</sub>y<sub>2</sub> + x<sub>2</sub>y<sub>1</sub></span> và <span class="nowrap">${v('a')} ⊥ ${v('b')} ⇔ x<sub>1</sub>y<sub>2</sub> + x<sub>2</sub>y<sub>1</sub> = 0</span>`,
+          `<span class="nowrap">${v('a')} · ${v('b')} = x<sub>1</sub>x<sub>2</sub> − y<sub>1</sub>y<sub>2</sub></span> và <span class="nowrap">${v('a')} ⊥ ${v('b')} ⇔ x<sub>1</sub>x<sub>2</sub> − y<sub>1</sub>y<sub>2</sub> = 0</span>`,
+          `<span class="nowrap">${v('a')} · ${v('b')} = (x<sub>1</sub>x<sub>2</sub>; y<sub>1</sub>y<sub>2</sub>)</span> và <span class="nowrap">${v('a')} ⊥ ${v('b')} ⇔ x<sub>1</sub>x<sub>2</sub> = y<sub>1</sub>y<sub>2</sub></span>`
+        ],
+        {
+          given: `Cho ${v('a')} = (x<sub>1</sub>; y<sub>1</sub>) và ${v('b')} = (x<sub>2</sub>; y<sub>2</sub>) trong mặt phẳng Oxy.`,
+          note: `Với ${v('a')} = (x<sub>1</sub>; y<sub>1</sub>), ${v('b')} = (x<sub>2</sub>; y<sub>2</sub>): hoành nhân hoành cộng tung nhân tung.`
+        }
+      );
+
+      A('tvh',
+        `Công thức tính cos(${v('a')}, ${v('b')}) trong mặt phẳng tọa độ Oxy`,
+        `cos(${v('a')}, ${v('b')}) = ${f('x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub>', sq(sp('x', '1', '2') + ' + ' + sp('y', '1', '2')) + ' · ' + sq(sp('x', '2', '2') + ' + ' + sp('y', '2', '2')))}`,
+        [
+          `cos(${v('a')}, ${v('b')}) = ${f('x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub>', sq(sp('x', '1', '2') + ' + ' + sp('y', '1', '2')) + ' + ' + sq(sp('x', '2', '2') + ' + ' + sp('y', '2', '2')))}`,
+          `cos(${v('a')}, ${v('b')}) = ${f('x<sub>1</sub>y<sub>2</sub> + x<sub>2</sub>y<sub>1</sub>', sq(sp('x', '1', '2') + ' + ' + sp('y', '1', '2')) + ' · ' + sq(sp('x', '2', '2') + ' + ' + sp('y', '2', '2')))}`,
+          `cos(${v('a')}, ${v('b')}) = ${f('x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub>', '(' + sp('x', '1', '2') + ' + ' + sp('y', '1', '2') + ')(' + sp('x', '2', '2') + ' + ' + sp('y', '2', '2') + ')')}`
+        ],
+        {
+          given: `Cho ${v('a')} = (x<sub>1</sub>; y<sub>1</sub>) và ${v('b')} = (x<sub>2</sub>; y<sub>2</sub>) đều khác ${v('0')}.`,
+          note: `Với ${v('a')} = (x<sub>1</sub>; y<sub>1</sub>), ${v('b')} = (x<sub>2</sub>; y<sub>2</sub>) khác ${v('0')}: lấy <b>tích vô hướng</b> chia cho <b>tích hai độ dài</b>.`
+        }
+      );
+
+      A('tvh',
+        `Công A sinh bởi lực không đổi ${v('F')} làm vật dịch chuyển từ P đến Q`,
+        `A = ${v('F')} · ${v('PQ')} = |${v('F')}| · |${v('PQ')}| · cos(${v('F')}, ${v('PQ')})`,
+        [
+          `A = |${v('F')}| · |${v('PQ')}| · sin(${v('F')}, ${v('PQ')})`,
+          `A = ${f(v('F') + ' · ' + v('PQ'), '|' + v('F') + '| · |' + v('PQ') + '|')}`,
+          `A = |${v('F')}| + |${v('PQ')}|`
+        ],
+        { note: `Công cơ học A (đơn vị: J) chính là tích vô hướng <b>${v('F')} · ${v('PQ')}</b>.` }
+      );
+
+      /* ---------- Tiện ích ---------- */
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const stripTags = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&prime;/g, "'");
+      const strip = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      const store = {
+        get(k, d) { try { const val = localStorage.getItem(k); return val ? JSON.parse(val) : d; } catch (e) { return d; } },
+        set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {} }
+      };
+      const fmt10 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
+      const chName = (id) => { const c = CH.find(x => x.id === id); return c ? c.n : ''; };
+
+      /* ---------- Trạng thái ứng dụng ---------- */
+      const S = {
+        mode: 'challenge',
+        chs: new Set(CH.map(c => c.id)),
+        _exact: false
+      };
+      let G = null;
+      let timerIv = null;
+      let lastMissIds = [];
+
+      /* ---------- Điều hướng màn hình ---------- */
+      const views = {
+        home: $('view-home'),
+        play: $('view-play'),
+        result: $('view-result'),
+        notes: $('view-notes'),
+        cert: $('view-cert'),
+        verify: $('view-verify')
+      };
+
+      function show(name) {
+        Object.keys(views).forEach(k => { views[k].hidden = (k !== name); });
+        const tab = (name === 'notes') ? 'so-tay' : 'choi';
+        document.querySelectorAll('.tab').forEach(b => {
+          b.setAttribute('aria-current', b.dataset.tab === tab ? 'true' : 'false');
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function current() {
+        for (const k in views) if (!views[k].hidden) return k;
+        return 'home';
+      }
+
+      document.querySelectorAll('.tab').forEach(b => {
+        b.addEventListener('click', () => {
+          if (b.dataset.tab === 'so-tay') {
+            location.hash = 'so-tay';
+          } else {
+            if (G && G.active) {
+              location.hash = 'choi';
+              show('play');
+            } else {
+              location.hash = 'choi';
+              show('home');
+              renderSide();
+            }
+          }
+        });
+      });
+
+      function route() {
+        if (location.hash === '#so-tay') {
+          stopTimer();
+          buildNotes();
+          show('notes');
+        } else if (location.hash === '#giao-vien') {
+          stopTimer();
+          show('verify');
+        } else if (current() === 'notes' || current() === 'verify') {
+          show(G && G.active ? 'play' : 'home');
+          if (!G || !G.active) renderSide();
+        }
+      }
+      window.addEventListener('hashchange', route);
+
+      /* ---------- Giao diện sáng / tối ---------- */
+      const savedTheme = store.get('dct10_theme', null);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      $('theme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        const isDark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        store.set('dct10_theme', next);
+      });
+
+      /* ---------- Màn hình chính ---------- */
+      $('total-count').textContent = BANK.length;
+      const countIn = (id) => BANK.filter(b => b.ch === id).length;
+
+      function buildChips() {
+        const box = $('chips');
+        box.innerHTML = '';
+        CH.forEach(c => {
+          const b = document.createElement('button');
+          b.className = 'chip';
+          b.type = 'button';
+          b.setAttribute('aria-pressed', S.chs.has(c.id) ? 'true' : 'false');
+          b.innerHTML = `${esc(c.n)} <span class="n">${countIn(c.id)}</span>`;
+          b.addEventListener('click', () => {
+            if (S.chs.has(c.id)) S.chs.delete(c.id);
+            else S.chs.add(c.id);
+            b.setAttribute('aria-pressed', S.chs.has(c.id) ? 'true' : 'false');
+            updateHint();
+          });
+          box.appendChild(b);
+        });
+      }
+
+      const pool = () => BANK.filter(b => S.chs.has(b.ch));
+
+      function updateHint() {
+        const p = pool().length;
+        $('start').disabled = p < 1;
+        $('start').style.opacity = p < 1 ? 0.5 : 1;
+        $('start-hint').textContent = p < 1
+          ? 'Chọn ít nhất một phần để bắt đầu.'
+          : `Chơi trọn bộ ${p} câu trong phần đã chọn`;
+      }
+
+      $('all-ch').addEventListener('click', () => {
+        S.chs = new Set(CH.map(c => c.id));
+        buildChips();
+        updateHint();
+      });
+
+      $('no-ch').addEventListener('click', () => {
+        S.chs = new Set();
+        buildChips();
+        updateHint();
+      });
+
+      document.querySelectorAll('.mode').forEach(b => {
+        b.addEventListener('click', () => {
+          S.mode = b.dataset.mode;
+          document.querySelectorAll('.mode').forEach(x => {
+            x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+          });
+        });
+      });
+
+      function renderSide() {
+        renderBadges();
+        const best = store.get('dct10_best', {});
+        let h = '';
+        [['challenge', 'Thử thách'], ['practice', 'Luyện tập']].forEach(m => {
+          const val = best[m[0]];
+          h += `<li><span>${m[1]}</span><b>${val ? `${val.score} điểm · ${val.correct}/${val.total}` : 'chưa chơi'}</b></li>`;
+        });
+        $('best').innerHTML = `<ul>${h}</ul>`;
+
+        const missed = store.get('dct10_missed', {});
+        const arr = Object.keys(missed)
+          .map(k => ({ id: Number(k), c: missed[k] }))
+          .filter(x => x.c > 0 && BANK[x.id])
+          .sort((a, b) => b.c - a.c)
+          .slice(0, 4);
+
+        if (!arr.length) {
+          $('weak').innerHTML = '<p class="empty">Chơi vài lượt, các công thức em hay chọn sai sẽ hiện ở đây và được ưu tiên ôn lại nhiều hơn.</p>';
+        } else {
+          $('weak').innerHTML = '<ul class="math">' + arr.map(x => `<li><span>${BANK[x.id].n}</span><b>${x.c} lần</b></li>`).join('') + '</ul>';
+        }
+      }
+
+      /* ---------- Sinh câu hỏi (3 dạng: Chọn công thức, Nhận diện công thức, Đúng/Sai) ---------- */
+      function buildQueue(items, n) {
+        const missed = store.get('dct10_missed', {});
+        const out = [];
+        let left = items.slice();
+        while (out.length < n) {
+          if (!left.length) left = items.slice();
+          let tot = 0;
+          const ws = left.map(it => {
+            const w = 1 + Math.min(missed[it.id] || 0, 3);
+            tot += w;
+            return w;
+          });
+          let x = Math.random() * tot;
+          let k = 0;
+          while (k < left.length - 1 && x >= ws[k]) {
+            x -= ws[k];
+            k++;
+          }
+          const it = left.splice(k, 1)[0];
+          if (out.length && out[out.length - 1].id === it.id && left.length) {
+            left.push(it);
+            continue;
+          }
+          out.push(it);
+        }
+        return out.map(makeQ);
+      }
+
+      function makeQ(it) {
+        const types = ['a', 'a', 'tf'];
+        if (!it.noRev) types.push('b');
+        const type = types[Math.floor(Math.random() * types.length)];
+        const q = { item: it, type };
+
+        if (type === 'a') {
+          const opts = shuffle([{ html: it.t, ok: true }].concat(it.b.map(x => ({ html: x, ok: false }))));
+          q.opts = opts;
+        } else if (type === 'tf') {
+          const truth = Math.random() < 0.5;
+          q.truth = truth;
+          q.stmt = truth ? it.t : it.b[Math.floor(Math.random() * it.b.length)];
+        } else {
+          const sameCh = shuffle(BANK.filter(b => b.ch === it.ch && b.id !== it.id));
+          const otherCh = shuffle(BANK.filter(b => b.ch !== it.ch));
+          const pick = sameCh.concat(otherCh).slice(0, 3);
+          q.opts = shuffle([{ html: it.n, ok: true }].concat(pick.map(b => ({ html: b.n, ok: false }))));
+        }
+        return q;
+      }
+
+      /* ---------- Chạy lượt chơi ---------- */
+      function startGame(items, mode) {
+        stopTimer();
+        const qs = S._exact ? shuffle(items).map(makeQ) : buildQueue(items, items.length);
+        G = {
+          chs: Array.from(S.chs),
+          exact: !!S._exact,
+          mode,
+          active: true,
+          qs,
+          i: 0,
+          score: 0,
+          correct: 0,
+          streak: 0,
+          bestStreak: 0,
+          hearts: 3,
+          miss: [],
+          answered: 0,
+          locked: false,
+          total: 0,
+          t0: null
+        };
+        $('streak-box').hidden = (mode !== 'challenge');
+        $('hearts').hidden = (mode !== 'challenge');
+        $('timer-bar').hidden = (mode !== 'challenge');
+        $('q-total').textContent = G.qs.length;
+        location.hash = 'choi';
+        show('play');
+        renderHearts();
+        renderQuestion();
+      }
+
+      function renderHearts() {
+        let h = '';
+        for (let i = 0; i < 3; i++) {
+          h += `<svg class="${i < G.hearts ? '' : 'off'}" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 16 2.5 12.2 2.5 8.8 2.5 6.2 4.5 4.5 6.8 4.5c1.9 0 3.6 1 5.2 3.1 1.6-2.1 3.3-3.1 5.2-3.1 2.3 0 4.3 1.7 4.3 4.3 0 3.4-2.5 7.2-9.5 11.7z" fill="currentColor"/></svg>`;
+        }
+        $('hearts').innerHTML = h;
+      }
+
+      const ICON_OK = '<svg class="mark mok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ICON_NO = '<svg class="mark mno" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      function renderQuestion() {
+        const q = G.qs[G.i];
+        const it = q.item;
+        G.locked = false;
+        G.t0 = null;
+
+        $('q-no').textContent = G.i + 1;
+        $('score').textContent = G.score;
+        $('streak').textContent = '×' + G.streak;
+        $('progress').style.width = (G.i / G.qs.length * 100) + '%';
+        $('fb').className = 'fb';
+        $('fb').classList.remove('show');
+
+        const typeLbl = { a: 'Chọn công thức đúng', b: 'Nhận ra công thức', tf: 'Đúng hay sai' }[q.type];
+        $('qtype').textContent = `${typeLbl} · ${chName(it.ch)}`;
+
+        const stage = $('stage');
+        const opts = $('opts');
+        const prompt = $('prompt');
+        const qfig = $('qfig');
+        const note = $('qnote');
+
+        if (it.given && q.type !== 'b') {
+          note.hidden = false;
+          note.innerHTML = it.given;
+        } else {
+          note.hidden = true;
+          note.innerHTML = '';
+        }
+
+        if (it.svg) {
+          qfig.hidden = false;
+          qfig.innerHTML = it.svg;
+        } else {
+          qfig.hidden = true;
+          qfig.innerHTML = '';
+        }
+
+        opts.className = 'opts' + (q.type === 'tf' ? ' tf' : '');
+
+        if (q.type === 'a') {
+          stage.hidden = true;
+          prompt.innerHTML = it.n;
+        } else if (q.type === 'b') {
+          prompt.textContent = 'Công thức dưới đây là của nội dung nào?';
+          stage.hidden = false;
+          stage.innerHTML = it.t;
+        } else {
+          prompt.innerHTML = 'Với nội dung: ' + it.n + ' — công thức dưới đây ĐÚNG hay SAI?';
+          stage.hidden = false;
+          stage.innerHTML = q.stmt;
+        }
+
+        let html = '';
+        if (q.type === 'tf') {
+          html = `<button class="opt" data-i="0" type="button"><span class="lbl">Đúng</span>${ICON_OK}${ICON_NO}</button>` +
+                 `<button class="opt" data-i="1" type="button"><span class="lbl">Sai</span>${ICON_OK}${ICON_NO}</button>`;
+        } else {
+          q.opts.forEach((o, i) => {
+            html += `<button class="opt" data-i="${i}" type="button"><span class="key">${LETTERS[i]}</span><span class="tx math">${o.html}</span>${ICON_OK}${ICON_NO}</button>`;
+          });
+        }
+        opts.innerHTML = html;
+        opts.querySelectorAll('.opt').forEach(b => {
+          b.addEventListener('click', () => choose(Number(b.dataset.i)));
+        });
+
+        if (G.mode === 'challenge') startTimer(q.type === 'tf' ? 14 : 22);
+      }
+
+      function startTimer(sec) {
+        stopTimer();
+        const total = sec * 1000;
+        const t0 = Date.now();
+        G.total = total;
+        G.t0 = t0;
+        const bar = $('timer');
+        const tb = $('timer-bar');
+        tb.classList.remove('low');
+        bar.style.width = '100%';
+        timerIv = setInterval(() => {
+          const left = total - (Date.now() - t0);
+          bar.style.width = Math.max(0, left / total * 100) + '%';
+          if (left / total < 0.3) tb.classList.add('low');
+          if (left <= 0) {
+            stopTimer();
+            choose(-1);
+          }
+        }, 50);
+      }
+
+      function stopTimer() {
+        if (timerIv) {
+          clearInterval(timerIv);
+          timerIv = null;
+        }
+      }
+
+      const PRAISE = ['Chính xác!', 'Đúng rồi!', 'Quá chuẩn!', 'Làm tốt lắm!'];
+
+      function choose(i) {
+        if (!G || G.locked) return;
+        const q = G.qs[G.i];
+        const it = q.item;
+        G.locked = true;
+        stopTimer();
+
+        const left = (G.mode === 'challenge' && G.t0) ? Math.max(0, G.total - (Date.now() - G.t0)) : 0;
+        let ok;
+        if (q.type === 'tf') ok = (i === 0) === q.truth && i !== -1;
+        else ok = i >= 0 && q.opts[i].ok;
+
+        G.answered++;
+        const btns = $('opts').querySelectorAll('.opt');
+        btns.forEach(b => { b.disabled = true; });
+
+        const missed = store.get('dct10_missed', {});
+        let pts = 0;
+
+        if (ok) {
+          G.correct++;
+          G.streak++;
+          G.bestStreak = Math.max(G.bestStreak, G.streak);
+          pts = 10;
+          if (G.mode === 'challenge') {
+            pts += Math.ceil((left / G.total) * 5);
+            if (G.streak >= 2) pts += Math.min(G.streak - 1, 5) * 2;
+          }
+          G.score += pts;
+          if (missed[it.id]) missed[it.id] = Math.max(0, missed[it.id] - 1);
+        } else {
+          G.streak = 0;
+          missed[it.id] = (missed[it.id] || 0) + 1;
+          if (G.miss.indexOf(it.id) < 0) G.miss.push(it.id);
+          if (G.mode === 'challenge') {
+            G.hearts--;
+            renderHearts();
+          }
+        }
+        store.set('dct10_missed', missed);
+
+        if (q.type === 'tf') {
+          const correctIdx = q.truth ? 0 : 1;
+          btns[correctIdx].classList.add('ok');
+          if (!ok && i >= 0) btns[i].classList.add('no');
+        } else {
+          q.opts.forEach((o, k) => { if (o.ok) btns[k].classList.add('ok'); });
+          if (!ok && i >= 0) btns[i].classList.add('no');
+        }
+
+        $('score').textContent = G.score;
+        $('streak').textContent = '×' + G.streak;
+        $('progress').style.width = ((G.i + 1) / G.qs.length * 100) + '%';
+
+        const fb = $('fb');
+        fb.className = 'fb show ' + (ok ? 'good' : 'bad');
+        $('fb-title').textContent = ok
+          ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
+          : (i === -1 ? 'Hết giờ.' : 'Chưa đúng.');
+        $('fb-pts').textContent = ok ? `+${pts} điểm` : '';
+
+        let ans = '';
+        if (q.type === 'b') {
+          if (!ok) ans = `<span class="lbl">Đáp án đúng</span>${it.n}`;
+        } else if (q.type === 'tf') {
+          ans = `<span class="lbl">Công thức đúng</span>${it.t}`;
+        } else if (!ok) {
+          ans = `<span class="lbl">Công thức đúng</span>${it.t}`;
+        }
+
+        $('fb-ans').innerHTML = ans;
+        $('fb-ans').style.display = ans ? '' : 'none';
+        $('fb-tip').innerHTML = it.note ? `💡 ${it.note}` : '';
+        $('fb-tip').style.display = it.note ? '' : 'none';
+
+        const last = (G.i === G.qs.length - 1) || (G.mode === 'challenge' && G.hearts <= 0);
+        $('next').textContent = last ? 'Xem kết quả' : 'Câu tiếp';
+        $('next').focus({ preventScroll: true });
+        fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      $('next').addEventListener('click', () => {
+        if (!G || !G.locked) return;
+        const last = (G.i === G.qs.length - 1) || (G.mode === 'challenge' && G.hearts <= 0);
+        if (last) finish();
+        else {
+          G.i++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      $('quit').addEventListener('click', () => {
+        stopTimer();
+        if (G) G.active = false;
+        show('home');
+        renderSide();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (current() !== 'play' || !G || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'Enter' && G.locked) {
+          e.preventDefault();
+          $('next').click();
+          return;
+        }
+        if (G.locked) return;
+        const q = G.qs[G.i];
+        const k = e.key.toLowerCase();
+        let idx = -1;
+        if (k >= '1' && k <= '4') idx = Number(k) - 1;
+        else if (['a', 'b', 'c', 'd'].indexOf(k) >= 0) idx = k.charCodeAt(0) - 97;
+        if (idx >= 0 && idx < (q.type === 'tf' ? 2 : 4)) {
+          e.preventDefault();
+          choose(idx);
+        }
+      });
+
+      /* ---------- Kết quả ---------- */
+      function finish() {
+        stopTimer();
+        G.active = false;
+        const total = G.qs.length;
+        const s10 = (G.correct / total) * 10;
+        const acc = G.correct / total;
+        const title = acc >= 0.9 ? 'Xuất sắc' : acc >= 0.75 ? 'Giỏi' : acc >= 0.6 ? 'Khá' : acc >= 0.4 ? 'Trung bình' : 'Cần ôn lại';
+
+        $('res-title').textContent = title;
+        $('res-score10').textContent = fmt10(s10);
+        $('res-correct').textContent = `${G.correct}/${total}`;
+        $('res-points').textContent = G.score;
+        $('res-streak').textContent = G.mode === 'challenge' ? G.bestStreak : '–';
+
+        const best = store.get('dct10_best', {});
+        const prev = best[G.mode];
+        let msg;
+        if (!prev || G.score > prev.score) {
+          best[G.mode] = { score: G.score, correct: G.correct, total };
+          store.set('dct10_best', best);
+          msg = prev ? 'Kỷ lục mới cho chế độ này.' : 'Đã lưu kết quả đầu tiên của chế độ này.';
+        } else {
+          msg = `Kỷ lục hiện tại: ${prev.score} điểm (${prev.correct}/${prev.total}).`;
+        }
+        if (G.hearts <= 0 && G.mode === 'challenge') {
+          msg = `Hết mạng ở câu ${G.i + 1}. ${msg}`;
+        }
+        $('res-best').textContent = msg;
+
+        lastMissIds = G.miss.slice();
+        const list = $('miss-list');
+        if (!lastMissIds.length) {
+          $('res-miss-wrap').hidden = true;
+        } else {
+          $('res-miss-wrap').hidden = false;
+          list.innerHTML = lastMissIds.map(id => {
+            const it = BANK[id];
+            return `<div class="miss"><h3 class="math">${it.n}</h3><div class="f math">${it.t}</div>${it.note ? `<p class="note math">${it.note}</p>` : ''}</div>`;
+          }).join('');
+        }
+        $('retry-miss').hidden = !lastMissIds.length;
+
+        const fresh = awardBadges();
+        $('res-badges').hidden = !fresh.length;
+        $('newb-list').innerHTML = fresh.map(id => {
+          const b = badgeById(id);
+          return `<div class="newb">${medal(b)}<div class="t"><b>${esc(b.n)}</b><span>Hạng ${TIERS[b.tier]} · ${esc(b.c)}</span></div><button class="btn" type="button" data-b="${id}">Nhận giấy chứng nhận</button></div>`;
+        }).join('');
+
+        show('result');
+      }
+
+      function renderHomeThenStart() {
+        const p = pool();
+        if (!p.length) { show('home'); return; }
+        startGame(p, S.mode);
+      }
+
+      $('start').addEventListener('click', () => { S._exact = false; renderHomeThenStart(); });
+      $('again').addEventListener('click', () => { S._exact = false; renderHomeThenStart(); });
+      $('retry-miss').addEventListener('click', () => {
+        const items = lastMissIds.map(id => BANK[id]);
+        if (!items.length) return;
+        S._exact = true;
+        startGame(items, S.mode);
+        S._exact = false;
+      });
+      $('to-notes').addEventListener('click', () => { location.hash = 'so-tay'; });
+
+      /* ---------- Hệ thống Huy hiệu Toán 10 HK1 ---------- */
+      const GROUPS = [
+        { id: 'ds',  n: 'Mệnh đề & BPT',      chs: ['ds'],  g: '∀∃' },
+        { id: 'htl', n: 'Hệ thức lượng Δ',    chs: ['htl'], g: 'cos' },
+        { id: 'vec', n: 'Vectơ cơ bản',       chs: ['vec'], g: 'AB', vecGlyph: true },
+        { id: 'tvh', n: 'Tọa độ & Tích VH',   chs: ['tvh'], g: 'u·v' }
+      ];
+      const TIERS = { 1: 'Đồng', 2: 'Bạc', 3: 'Vàng', 4: 'Kim cương' };
+      const BADGES = [
+        { id: 'start',   n: 'Khởi động', tier: 1, g: '1',  c: 'Hoàn thành lượt chơi đầu tiên.' },
+        { id: 'days3',   n: 'Chăm chỉ',  tier: 1, g: '3',  c: 'Chơi vào 3 ngày khác nhau.' },
+        { id: 'streak5', n: 'Chuỗi 5',   tier: 2, g: '×5', c: 'Đúng 5 câu liên tiếp trong một lượt Thử thách.' }
+      ];
+      GROUPS.forEach(gr => {
+        BADGES.push({
+          id: 'm_' + gr.id,
+          n: 'Vững ' + gr.n,
+          tier: 2,
+          g: gr.g,
+          vecGlyph: !!gr.vecGlyph,
+          grp: gr,
+          c: `Thử thách trọn bộ phần ${chName(gr.chs[0])}, đúng từ 80% trở lên.`
+        });
+      });
+      BADGES.push({ id: 'perfect', n: 'Điểm 10', tier: 3, g: '10', c: 'Thử thách trọn bộ từ 2 phần trở lên, đúng tất cả các câu.' });
+      BADGES.push({ id: 'champ',   n: 'Nhà vô địch HK1', tier: 4, g: '★', c: 'Có từ 3 huy hiệu Vững, rồi Thử thách trọn bộ tất cả 4 phần, đúng từ 80% trở lên.' });
+
+      function badgeById(id) {
+        return BADGES.find(b => b.id === id) || null;
+      }
+
+      function medal(b, cls) {
+        const col = 'var(--t' + b.tier + ')';
+        const fs = b.g.length >= 3 ? 19 : b.g.length === 2 ? 22 : 27;
+        let ray = '';
+        if (b.tier >= 3) {
+          for (let k = 0; k < 12; k++) {
+            const a = k * Math.PI / 6;
+            ray += `<line x1="${(50 + 41 * Math.cos(a)).toFixed(1)}" y1="${(50 + 41 * Math.sin(a)).toFixed(1)}" x2="${(50 + 48 * Math.cos(a)).toFixed(1)}" y2="${(50 + 48 * Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+          }
+        }
+        const glyphSvg = b.vecGlyph
+          ? `<line x1="33" y1="36" x2="62" y2="36" stroke="var(--medal-ink)" stroke-width="3.2" stroke-linecap="round"/>` +
+            `<polygon points="68,36 59,31.5 59,40.5" fill="var(--medal-ink)"/>` +
+            `<text x="50" y="55" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, Cambria Math, system-ui, sans-serif" font-weight="700" font-size="21" fill="var(--medal-ink)">${esc(b.g)}</text>`
+          : `<text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Be Vietnam Pro, Cambria Math, Segoe UI Symbol, system-ui, sans-serif" font-weight="700" font-size="${fs}" fill="var(--medal-ink)">${esc(b.g)}</text>`;
+
+        return `<svg class="${cls || ''}" viewBox="0 0 100 100" aria-hidden="true">${ray}<circle cx="50" cy="50" r="38" fill="${col}"/><circle cx="50" cy="50" r="31" fill="none" stroke="var(--medal-ink)" stroke-opacity=".55" stroke-width="2" stroke-dasharray="3 3"/>${glyphSvg}</svg>`;
+      }
+
+      function today() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function viDate(s) {
+        const p = String(s || '').split('-');
+        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : '';
+      }
+
+      function awardBadges() {
+        const got = store.get('dct10_badges', {});
+        const fresh = [];
+        function give(id, info) {
+          if (!got[id]) {
+            got[id] = { d: today(), info };
+            fresh.push(id);
+          }
+        }
+        const total = G.qs.length;
+        const days = store.get('dct10_days', []);
+        if (days.indexOf(today()) < 0) {
+          days.push(today());
+          store.set('dct10_days', days.slice(-60));
+        }
+        give('start', `${G.correct}/${total} câu đúng`);
+        if (days.length >= 3) give('days3', `${days.length} ngày luyện tập`);
+
+        const real = G.mode === 'challenge' && !G.exact;
+        if (real) {
+          if (G.bestStreak >= 5) give('streak5', `Chuỗi ${G.bestStreak} câu đúng`);
+          const acc = G.correct / total;
+          GROUPS.forEach(gr => {
+            if (acc >= 0.8 && G.chs.length === 1 && G.chs[0] === gr.chs[0]) {
+              give('m_' + gr.id, `${G.correct}/${total} câu đúng`);
+            }
+          });
+          if (G.correct === total && G.chs.length >= 2) {
+            give('perfect', `${total}/${total} câu đúng`);
+          }
+          const nM = GROUPS.filter(gr => got['m_' + gr.id]).length;
+          if (nM >= 3 && acc >= 0.8 && G.chs.length === CH.length) {
+            give('champ', `${G.correct}/${total} câu đúng, tất cả 4 phần`);
+          }
+        }
+        store.set('dct10_badges', got);
+        return fresh;
+      }
+
+      function renderBadges() {
+        const got = store.get('dct10_badges', {});
+        let n = 0;
+        $('badge-grid').innerHTML = BADGES.map(b => {
+          const g = got[b.id];
+          if (g) n++;
+          return `<button type="button" class="badge ${g ? 'got' : 'locked'}" data-b="${b.id}"${g ? '' : ' disabled'}>${medal(b)}<span class="tier">${TIERS[b.tier]}</span><b>${esc(b.n)}</b>${g ? `<span class="when">Đạt ngày ${viDate(g.d)}</span>` : `<span class="cond">${esc(b.c)}</span>`}</button>`;
+        }).join('');
+        $('bx-count').textContent = `${n}/${BADGES.length}`;
+      }
+
+      $('badge-grid').addEventListener('click', (e) => {
+        const el = e.target.closest('.badge.got');
+        if (el) openCert(el.dataset.b);
+      });
+      $('newb-list').addEventListener('click', (e) => {
+        const bt = e.target.closest('button[data-b]');
+        if (bt) openCert(bt.dataset.b);
+      });
+
+      /* ---------- Mã xác nhận & Giấy chứng nhận ---------- */
+      const SALT = 'DCT-Toan10-HK1-2026';
+      const normName = (s) => strip(String(s || '')).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+      const normClass = (s) => String(s || '').toUpperCase().replace(/[^0-9A-Z]/g, '').replace(/([A-Z])0+(\d)/g, '$1$2');
+
+      function h32(s, seed) {
+        let h = seed >>> 0;
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        h ^= h >>> 15;
+        h = Math.imul(h, 2246822507);
+        h ^= h >>> 13;
+        return h >>> 0;
+      }
+
+      const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      function codeFor(name, cls, bid) {
+        const key = `DCT10|${normName(name)}|${normClass(cls)}|${bid}|${SALT}`;
+        let a = h32(key, 2166136261);
+        let b = h32(key + '#', 374761393);
+        let out = '';
+        for (let i = 0; i < 8; i++) {
+          const src = i < 4 ? a : b;
+          out += ALPHA[src % ALPHA.length];
+          if (i < 4) a = Math.floor(a / ALPHA.length);
+          else b = Math.floor(b / ALPHA.length);
+        }
+        return `${out.slice(0, 4)}-${out.slice(4)}`;
+      }
+
+      let certId = null;
+      let certFrom = 'home';
+      const profile = () => store.get('dct10_profile', { name: '', cls: '' });
+
+      function openCert(id) {
+        certId = id;
+        certFrom = current() === 'result' ? 'result' : 'home';
+        const p = profile();
+        $('pf-name').value = p.name || '';
+        $('pf-class').value = p.cls || '';
+        renderCert();
+        show('cert');
+      }
+
+      function renderCert() {
+        const b = badgeById(certId);
+        const g = store.get('dct10_badges', {})[certId];
+        if (!b || !g) return;
+        const name = $('pf-name').value.trim();
+        const cls = $('pf-class').value.trim();
+        const ok = normName(name).length >= 2 && normClass(cls).length >= 2;
+
+        let h = medal(b, 'big') +
+          `<span class="eyebrow">Giấy chứng nhận · Đua Công Thức · Toán 10 học kì 1</span>` +
+          `<h2>Huy hiệu ${esc(b.n)}</h2>` +
+          `<span class="tier">Hạng ${TIERS[b.tier]}</span>`;
+        if (ok) {
+          h += `<div class="who">${esc(name)}</div><div class="meta"><span>Lớp ${esc(cls.toUpperCase())}</span><span>Ngày đạt ${viDate(g.d)}</span><span>${esc(g.info || '')}</span></div>`;
+        } else {
+          h += `<p class="need">Ghi họ tên và lớp ở trên để hiện mã xác nhận.</p>`;
+        }
+        h += `<p class="what">${esc(b.c)}</p>`;
+        if (ok) {
+          h += `<span class="eyebrow">Mã xác nhận</span><span class="code">${codeFor(name, cls, b.id)}</span>`;
+        }
+        $('cert').innerHTML = h;
+        $('cert-save').disabled = !ok;
+        $('cert-save').style.opacity = ok ? 1 : 0.5;
+      }
+
+      function saveProfile() {
+        store.set('dct10_profile', { name: $('pf-name').value.trim(), cls: $('pf-class').value.trim() });
+        renderCert();
+      }
+      $('pf-name').addEventListener('input', saveProfile);
+      $('pf-class').addEventListener('input', saveProfile);
+      $('cert-back').addEventListener('click', () => {
+        show(certFrom);
+        if (certFrom === 'home') renderSide();
+      });
+
+      /* Vẽ giấy chứng nhận thành ảnh PNG */
+      function certPNG() {
+        const b = badgeById(certId);
+        const g = store.get('dct10_badges', {})[certId];
+        const name = $('pf-name').value.trim();
+        const cls = $('pf-class').value.trim().toUpperCase();
+        const W = 1200, H = 860;
+        const cv = document.createElement('canvas');
+        cv.width = W;
+        cv.height = H;
+        const x = cv.getContext('2d');
+        const F = '"Be Vietnam Pro", system-ui, sans-serif';
+        const HF = '"Patrick Hand", "Be Vietnam Pro", cursive';
+        const tierCol = { 1: '#B5713A', 2: '#7F8EA6', 3: '#CF9A12', 4: '#2496BC' }[b.tier];
+
+        x.fillStyle = '#F6F8FC';
+        x.fillRect(0, 0, W, H);
+        x.strokeStyle = '#DDE6F4';
+        x.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 28) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, H); x.stroke(); }
+        for (let gy = 0; gy < H; gy += 28) { x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke(); }
+
+        x.fillStyle = '#FFFFFF';
+        x.fillRect(40, 40, W - 80, H - 80);
+        x.strokeStyle = '#16224A';
+        x.lineWidth = 6;
+        x.strokeRect(40, 40, W - 80, H - 80);
+        x.lineWidth = 2;
+        x.strokeRect(54, 54, W - 108, H - 108);
+
+        x.textAlign = 'center';
+        x.textBaseline = 'middle';
+        if (b.tier >= 3) {
+          x.strokeStyle = tierCol;
+          x.lineWidth = 7;
+          x.lineCap = 'round';
+          for (let k = 0; k < 12; k++) {
+            const a = k * Math.PI / 6;
+            x.beginPath();
+            x.moveTo(600 + 74 * Math.cos(a), 170 + 74 * Math.sin(a));
+            x.lineTo(600 + 88 * Math.cos(a), 170 + 88 * Math.sin(a));
+            x.stroke();
+          }
+        }
+        x.fillStyle = tierCol;
+        x.beginPath();
+        x.arc(600, 170, 68, 0, 2 * Math.PI);
+        x.fill();
+        x.setLineDash([6, 6]);
+        x.strokeStyle = 'rgba(255,255,255,.6)';
+        x.lineWidth = 3;
+        x.beginPath();
+        x.arc(600, 170, 56, 0, 2 * Math.PI);
+        x.stroke();
+        x.setLineDash([]);
+
+        x.fillStyle = '#FFFFFF';
+        if (b.vecGlyph) {
+          x.strokeStyle = '#FFFFFF';
+          x.lineWidth = 5;
+          x.lineCap = 'round';
+          x.beginPath(); x.moveTo(570, 145); x.lineTo(622, 145); x.stroke();
+          x.beginPath(); x.moveTo(632, 145); x.lineTo(617, 137); x.lineTo(617, 153); x.closePath(); x.fill();
+          x.font = '700 38px ' + F;
+          x.fillText(b.g, 600, 180);
+        } else {
+          x.font = '700 ' + (b.g.length >= 3 ? 34 : b.g.length === 2 ? 42 : 50) + 'px ' + F + ', "Cambria Math", "Segoe UI Symbol"';
+          x.fillText(b.g, 600, 172);
+        }
+
+        x.fillStyle = '#566488';
+        x.font = '600 22px ' + F;
+        x.fillText('GIẤY CHỨNG NHẬN · ĐUA CÔNG THỨC · TOÁN 10 HỌC KÌ 1', 600, 282);
+        x.fillStyle = '#16224A';
+        x.font = '64px ' + HF;
+        x.fillText('Huy hiệu ' + b.n, 600, 352);
+        x.fillStyle = tierCol;
+        x.font = '700 22px ' + F;
+        x.fillText('HẠNG ' + TIERS[b.tier].toUpperCase(), 600, 404);
+        x.fillStyle = '#566488';
+        x.font = '24px ' + F;
+        x.fillText('Trao cho', 600, 456);
+        x.fillStyle = '#2346D8';
+        x.font = '68px ' + HF;
+        x.fillText(name, 600, 514);
+        x.fillStyle = '#16224A';
+        x.font = '26px ' + F;
+        x.fillText(`Lớp ${cls}   ·   Ngày đạt ${viDate(g.d)}   ·   ${g.info || ''}`, 600, 574);
+
+        x.fillStyle = '#566488';
+        x.font = '22px ' + F;
+        const words = b.c.split(' ');
+        let line = '', ly = 622;
+        words.forEach(w => {
+          const t = line ? line + ' ' + w : w;
+          if (x.measureText(t).width > 900) {
+            x.fillText(line, 600, ly);
+            ly += 32;
+            line = w;
+          } else {
+            line = t;
+          }
+        });
+        if (line) x.fillText(line, 600, ly);
+
+        x.fillStyle = '#566488';
+        x.font = '600 20px ' + F;
+        x.fillText('MÃ XÁC NHẬN', 600, 718);
+
+        const code = codeFor(name, cls, b.id);
+        x.font = '700 40px ui-monospace, Menlo, Consolas, monospace';
+        const cw = x.measureText(code).width + 48;
+        x.setLineDash([10, 7]);
+        x.strokeStyle = '#D3283C';
+        x.lineWidth = 3;
+        x.strokeRect(600 - cw / 2, 738, cw, 60);
+        x.setLineDash([]);
+        x.fillStyle = '#D3283C';
+        x.fillText(code, 600, 770);
+
+        return new Promise(res => {
+          if (cv.toBlob) cv.toBlob(bl => res(bl), 'image/png');
+          else res(null);
+        });
+      }
+
+      $('cert-save').addEventListener('click', function () {
+        const msg = $('cert-msg');
+        const btn = this;
+        btn.disabled = true;
+        const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(() => certPNG()).then(blob => {
+          if (!blob) throw new Error('no-blob');
+          const fn = `Huy-hieu-${strip(badgeById(certId).n).replace(/[^a-z0-9]+/g, '-')}-${normName($('pf-name').value).replace(/ /g, '-')}.png`;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fn;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          msg.textContent = 'Đã tải ảnh giấy chứng nhận về máy. Gửi ảnh này cho giáo viên để được xét điểm cộng nhé!';
+        }).catch(() => {
+          msg.textContent = 'Thiết bị này chưa hỗ trợ lưu ảnh tự động. Em chụp màn hình giấy chứng nhận ở trên rồi gửi giáo viên nhé.';
+        }).finally(() => {
+          btn.disabled = false;
+        });
+      });
+
+      /* ---------- Giáo viên kiểm tra mã ---------- */
+      $('v-badge').innerHTML = BADGES.map(b => `<option value="${b.id}">${esc(b.n)} (${TIERS[b.tier]})</option>`).join('');
+      $('vform').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = $('v-name').value;
+        const cls = $('v-class').value;
+        const bid = $('v-badge').value;
+        const want = codeFor(name, cls, bid).replace('-', '');
+        const got = $('v-code').value.toUpperCase().replace(/[^0-9A-Z]/g, '');
+        const res = $('v-res');
+        res.hidden = false;
+        if (got && got === want) {
+          res.className = 'vres good';
+          res.textContent = `Mã hợp lệ: ${name.trim()} (lớp ${normClass(cls)}) đã đạt huy hiệu ${badgeById(bid).n}.`;
+        } else {
+          res.className = 'vres bad';
+          res.textContent = 'Mã không khớp. Kiểm tra lại họ tên, lớp và huy hiệu có đúng như trên giấy chứng nhận không.';
+        }
+      });
+
+      /* ---------- Sổ tay công thức ---------- */
+      let notesBuilt = false;
+      function buildNotes() {
+        if (notesBuilt) return;
+        notesBuilt = true;
+        const sel = $('notes-ch');
+        sel.innerHTML = '<option value="all">Tất cả các phần</option>' +
+          CH.map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('');
+
+        let h = '';
+        CH.forEach(c => {
+          const items = BANK.filter(b => b.ch === c.id);
+          h += `<section class="sec" data-ch="${c.id}"><h2>${esc(c.n)} <small>${items.length} công thức</small></h2><div class="rows">`;
+          items.forEach(it => {
+            const searchKey = strip(`${c.n} ${stripTags(it.n)} ${stripTags(it.t)} ${stripTags(it.note || '')}`);
+            h += `<article class="row" data-s="${esc(searchKey)}" tabindex="0"><h3 class="math">${it.n}</h3><div class="rf math">${it.t}</div>${it.note ? `<p class="note math">${it.note}</p>` : ''}${it.svg ? `<div class="row-fig">${it.svg}</div>` : ''}</article>`;
+          });
+          h += `</div></section>`;
+        });
+        h += '<p class="empty-note" id="no-match" hidden>Không có công thức nào khớp. Thử từ khóa ngắn hơn.</p>';
+        $('notes-body').innerHTML = h;
+
+        $('notes-body').addEventListener('click', (e) => {
+          const row = e.target.closest('.row');
+          if (row && $('cover').checked) row.classList.toggle('shown');
+        });
+        $('notes-body').addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('row') && $('cover').checked) {
+            e.preventDefault();
+            e.target.classList.toggle('shown');
+          }
+        });
+        $('search').addEventListener('input', filterNotes);
+        sel.addEventListener('change', filterNotes);
+        $('cover').addEventListener('change', function () {
+          $('notes-body').classList.toggle('cover', this.checked);
+          document.querySelectorAll('.row.shown').forEach(r => r.classList.remove('shown'));
+        });
+      }
+
+      function filterNotes() {
+        const q = strip($('search').value.trim());
+        const ch = $('notes-ch').value;
+        let any = false;
+        document.querySelectorAll('#notes-body .sec').forEach(sec => {
+          let vis = 0;
+          sec.querySelectorAll('.row').forEach(row => {
+            const okQ = !q || row.dataset.s.indexOf(q) >= 0;
+            const okC = ch === 'all' || sec.dataset.ch === ch;
+            row.hidden = !(okQ && okC);
+            if (!row.hidden) vis++;
+          });
+          sec.hidden = vis === 0;
+          if (vis) any = true;
+        });
+        $('no-match').hidden = any;
+      }
+
+      /* ---------- Khởi động ---------- */
+      buildChips();
+      updateHint();
+      renderSide();
+      route();
+    })();
+  </script>
+</body>
+</html>
